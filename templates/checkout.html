@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout Counter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <span>Logged in as: <strong>{{ session['username'] }}</strong></span>
+        <div>
+            {% if session['role'] == 'admin' %}
+                <a href="/admin">Admin Dashboard</a>
+                <a href="/inventory">Inventory Page</a>
+            {% endif %}
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Product Checkout</h1>
+
+        <div class="card">
+            <h2>Place New Order</h2>
+            <form action="/place_order" method="POST">
+                <select name="customer_id" required>
+                    <option value="">-- Select Customer --</option>
+                    {% for customer in customers %}
+                        <option value="{{ customer.customer_id }}">{{ customer.name }} ({{ customer.city }})</option>
+                    {% endfor %}
+                </select>
+                <select name="product_id" required>
+                    <option value="">-- Select Product --</option>
+                    {% for product in products %}
+                        <option value="{{ product.product_id }}">
+                            {{ product.name }} - ₹{{ product.price }} (Stock: {{ product.stock }})
+                        </option>
+                    {% endfor %}
+                </select>
+                <input type="number" name="quantity" min="1" value="1" placeholder="Quantity" required>
+                <button type="submit" class="btn-secondary">Complete Checkout</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Recent Orders</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Total (₹)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.order_id }}</td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.product_name }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td><strong>₹{{ order.total_amount }}</strong></td>
+                        <td>{{ order.order_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

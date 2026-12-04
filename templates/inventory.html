@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <span>Logged in as: <strong>{{ session['username'] }}</strong></span>
+        <div>
+            {% if session['role'] == 'admin' %}
+                <a href="/admin">Admin Dashboard</a>
+                <a href="/checkout">Checkout Page</a>
+            {% endif %}
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Inventory Management</h1>
+
+        <div class="card">
+            <h2>Add New Product</h2>
+            <form action="/add_product" method="POST">
+                <input type="text" name="name" placeholder="Product Name" required>
+                <input type="text" name="category" placeholder="Category (e.g., Electronics)" required>
+                <input type="number" step="0.01" name="price" placeholder="Price (₹)" required>
+                <input type="number" name="stock" placeholder="Stock Quantity" required>
+                <button type="submit">Add Product to Inventory</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Current Inventory</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price (₹)</th>
+                        <th>Stock</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category }}</td>
+                        <td>₹{{ product.price }}</td>
+                        <td>
+                            <span class="badge {{ 'in-stock' if product.stock > 10 else 'low-stock' }}">
+                                {{ product.stock }} left
+                            </span>
+                        </td>
+                        <td>
+                            <a href="/delete_product/{{ product.product_id }}" class="btn-delete">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

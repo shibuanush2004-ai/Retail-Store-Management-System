@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <span>Logged in as: <strong>Admin</strong></span>
+        <div>
+            <a href="/admin">Dashboard</a>
+            <a href="/inventory">Inventory Page</a>
+            <a href="/checkout">Checkout Page</a>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Admin Control Panel</h1>
+
+        <div class="stats-grid">
+            <div class="card stat-card">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Total Orders</h3>
+                <p>{{ order_stats.total_orders }}</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Total Revenue</h3>
+                <p>₹{{ order_stats.total_revenue }}</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Staff Accounts</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.user_id }}</td>
+                        <td>{{ u.username }}</td>
+                        <td><span class="badge in-stock">{{ u.role | upper }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
